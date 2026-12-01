@@ -3,7 +3,7 @@
    The element is created by cursor.js only on fine pointers; the
    `has-custom-cursor` class on <html> then hides the native cursor everywhere
    (inputs included). White fill + mix-blend-mode: difference inverts whatever
-   is behind the 10×13 px triangle. Hidden until JS reports a position.
+   is behind the 60×60 px triangle. Hidden until JS reports a position.
    ========================================================================== */
 
 html.has-custom-cursor,
@@ -17,8 +17,8 @@ html.has-custom-cursor body * {
   top: 0;
   left: 0;
   z-index: 2147483000;
-  width: 10px;
-  height: 13px;
+  width: 60px;
+  height: 60px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -35,8 +35,8 @@ html.has-custom-cursor body * {
 
 .custom-cursor svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 60px;
+  height: 60px;
   max-width: none;
 }
 

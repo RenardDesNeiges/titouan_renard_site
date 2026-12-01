@@ -18,8 +18,8 @@
   var DEFAULT_STROKE = '#9a9a9a';
 
   // Hover "breathing": the outline grows slightly and wobbles as it breathes.
-  var HOVER_SCALE = 0.2; // extra scale at the top of the breath
-  var WOBBLE_AMPLITUDE = 0.075; // radial vertex wobble at the top of the breath
+  var HOVER_SCALE = 0.06; // extra scale at the top of the breath
+  var WOBBLE_AMPLITUDE = 0.05; // radial vertex wobble at the top of the breath
   var BREATH_PERIOD = 2600; // ms per breath cycle
   var HOVER_EASE_IN = 180; // ms time constant when the pointer arrives
   var HOVER_EASE_OUT = 320; // ms time constant when it leaves
