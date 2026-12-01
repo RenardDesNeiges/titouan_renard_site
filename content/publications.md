@@ -3,6 +3,7 @@ title: 'Publications'
 ---
 
 ### Economics/political economy
+- {{< marginpar >}}2026{{< /marginpar >}} « *‘Budgetary Relief’ for Whom? The Contradictions of the Swiss Austerity Programme* Marc Morgan; Romain Desgraz; Adnan Chatila; Titouan Renard and Miléna Locher, UNIGE Political Economy Working Papers; 8/2026, Available at [https://archive-ouverte.unige.ch/unige:197499](https://archive-ouverte.unige.ch/unige:189618). *Translation and update of the previous year's French working paper*
 - {{< marginpar >}}2025{{< /marginpar >}} « *L'allègement budgétaire » pour qui ? Les contradictions du programme d’austérité suisse* Marc Morgan; Romain Desgraz; Adnan Chatila; Titouan Renard and Miléna Locher, UNIGE Political Economy Working Papers; 7/2025, Available at [https://archive-ouverte.unige.ch/unige:189618](https://archive-ouverte.unige.ch/unige:189618)
 
 ### Computer science/control theory
