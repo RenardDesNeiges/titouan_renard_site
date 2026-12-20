@@ -2,7 +2,7 @@
 title: 'About Me'
 ---
 
-**[Download my CV in pdf format](/documents/TRENARD2026_09_CV.pdf)**
+**[Download my CV in pdf format](/documents/TRENARD2026_11_CV.pdf)**
 
 ### Education
 - {{< marginpar >}}2024-2026{{< /marginpar >}}**Master in Political Economy of Capitalism**, Geneva, Switzerland, [UNIGE](https://www.unige.ch/sciences-societe/formations/masters-in-english/political-economy-of-capitalism)
@@ -13,6 +13,8 @@ title: 'About Me'
 
 
 ### Experience
+#### Research
+- {{< marginpar >}}2027{{< /marginpar >}}**Research Assistant** at [IFE (Institut Français d'Économie)](https://ife.eco/) in Paris, under the supervision of Charlotte Emlinger. Working on the competitivity of the french agro-industrial sector.
 #### Internships
 - {{< marginpar >}}2023{{< /marginpar >}}**Research Intern** at [SYCAMORE](https://www.epfl.ch/labs/sycamore/) (Systems Control and Multiagent Optimization Research) at EPFL, under the supervision of Maryam Kamgarmour. Worked on the sample complexity of Inverse Reinfocement Learning (this work has been published, see the publications section).
 - {{< marginpar >}}2022{{< /marginpar >}}**Machine-Learning Intern** at [3HLE Robotics and Automation](https://3hle.ch/). Worked on deep-learning models for *6D pose estimation* from rgbd sensor data in the context of industrial robotics maniplation, under the supervision of Laurent Winkler.

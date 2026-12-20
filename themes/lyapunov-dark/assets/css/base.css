@@ -214,6 +214,10 @@ figcaption {
 main.page {
   position: relative;
   z-index: 1;
+  /* The header is fixed and main starts at the top of the document, so one
+     viewport height here keeps the footer just below the first screen even on
+     pages with little content. */
+  min-height: 100vh;
   padding: calc(var(--header-h) + 46px) var(--gutter-right) 0 var(--gutter-left);
 }
 

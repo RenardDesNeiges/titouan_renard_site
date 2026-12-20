@@ -20,8 +20,7 @@
   .motif,
   .post-blob,
   .post-figure,
-  .modebar,
-  .site-footer::after {
+  .modebar {
     display: none !important;
   }
 
@@ -33,6 +32,7 @@
   .doc-article {
     margin: 0 !important;
     padding: 0 !important;
+    min-height: 0 !important;
     width: auto !important;
     max-width: none !important;
   }
