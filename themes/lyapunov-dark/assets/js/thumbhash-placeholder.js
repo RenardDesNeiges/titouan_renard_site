@@ -47,6 +47,78 @@ function prefersReducedMotion() {
   );
 }
 
+// Detect a browser-cache hit for the image via Resource Timing. Normal page
+// loads skip the placeholder animation entirely for cached images (no mosaic
+// flash), but the dev-only ?thumbdelay preview switch bypasses this skip so
+// the animation can still be tested on reload.
+function isCachedImage(img) {
+  if (THUMB_DELAY > 0) return false;
+  try {
+    if (
+      typeof performance === 'undefined' ||
+      typeof performance.getEntriesByName !== 'function'
+    ) {
+      return false;
+    }
+    var url = img.currentSrc || img.src;
+    if (!url) return false;
+
+    var entries = performance.getEntriesByName(url);
+    var i;
+    if ((!entries || !entries.length) &&
+        typeof performance.getEntriesByType === 'function') {
+      var resources = performance.getEntriesByType('resource') || [];
+      entries = [];
+      for (i = 0; i < resources.length; i += 1) {
+        if (resources[i].name === url) entries.push(resources[i]);
+      }
+    }
+    if (!entries) return false;
+
+    // Cross-origin entries without Timing-Allow-Origin report every size as 0,
+    // which would otherwise look like a revalidation; only trust body sizes
+    // when the image is same-origin.
+    var sameOrigin = false;
+    try {
+      sameOrigin =
+        new URL(url, window.location.href).origin === window.location.origin;
+    } catch (error) {
+      sameOrigin = false;
+    }
+
+    for (i = 0; i < entries.length; i += 1) {
+      var entry = entries[i];
+      if (entry.entryType && entry.entryType !== 'resource') continue;
+      if (entry.deliveryType === 'cache') return true;
+
+      var transferSize = entry.transferSize;
+      var encodedBodySize = entry.encodedBodySize;
+      var decodedBodySize = entry.decodedBodySize;
+      if (
+        typeof transferSize !== 'number' ||
+        typeof encodedBodySize !== 'number'
+      ) {
+        continue;
+      }
+      if (transferSize === 0 && encodedBodySize > 0) return true;
+
+      // Revalidated cached response (HTTP 304): headers are re-fetched, so
+      // transferSize is nonzero (e.g. ~300 bytes) while the body sizes are
+      // zero because no image bytes were transferred.
+      if (
+        sameOrigin &&
+        encodedBodySize === 0 &&
+        (transferSize > 0 || decodedBodySize === 0)
+      ) {
+        return true;
+      }
+    }
+  } catch (error) {
+    return false;
+  }
+  return false;
+}
+
 function decodeHash(base64) {
   var binary = atob(base64);
   var bytes = new Uint8Array(binary.length);
@@ -113,6 +185,15 @@ function initFrame(frame) {
 
   var img = frame.querySelector('img');
   if (!img) return;
+
+  // Cached/revalidated image detected at init: show the sharp image
+  // immediately, even if decoding is still finishing. Do not decode/draw the
+  // mosaic, add is-thumbhash-ready, or start any timers. ?thumbdelay=N
+  // (handled by isCachedImage) forces the preview.
+  if (isCachedImage(img)) {
+    frame.classList.add('is-loaded');
+    return;
+  }
 
   var canvas = frame.querySelector('canvas.image-placeholder');
   var reduceMotion = prefersReducedMotion();
@@ -266,6 +347,14 @@ function initFrame(frame) {
   function onImageReady() {
     if (settled) return;
     settled = true;
+
+    // Images that turn out to be cache hits after init (or whose Resource
+    // Timing entry arrived late) also skip noise/delay/upsample and finish
+    // immediately, unless ?thumbdelay forces the dev preview.
+    if (isCachedImage(img)) {
+      finish();
+      return;
+    }
 
     // No placeholder was shown: nothing to animate or wait for.
     if (!hasPlaceholder) {
