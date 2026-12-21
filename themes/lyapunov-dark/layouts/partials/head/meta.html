@@ -3,9 +3,9 @@
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{- /* Fonts: linked, not @imported, so the request is discovered during the initial HTML parse. */}}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,700&amp;f[]=azeret-mono@400&amp;display=swap">
 
 {{- /* Favicons: absolute URLs so they also resolve from /post/<slug>/. */}}
 {{- with site.Params.favicon }}

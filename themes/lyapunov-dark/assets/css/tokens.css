@@ -5,7 +5,7 @@
 
 :root {
   /* colour */
-  --color-bg: #111111;
+  --color-bg: #070708;
   --color-text: #ffffff;
   --color-hover: #f4a405;
   --color-motif: #ffffff;
@@ -14,8 +14,8 @@
   --color-muted: #9a9a9a;       /* dates, reading time, footer */
 
   /* type */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Switzer', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fs-logo: 18px;
   --fs-text: 14.5px;
   --fs-note: 14.5px;
