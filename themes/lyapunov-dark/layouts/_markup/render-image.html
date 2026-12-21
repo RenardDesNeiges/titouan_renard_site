@@ -1,0 +1,77 @@
+{{- /* Image render hook.
+       Resolves images stored under assets/ (e.g. assets/images/portrait_202612.jpg)
+       and renders a responsive <picture> (AVIF / WebP / JPEG) wrapped in a
+       span.image-frame, plus a ThumbHash pixel-mosaic placeholder when
+       data/thumbhashes.json carries a hash for the asset path. Anything that
+       does not resolve to an asset image falls back to a plain <img>. */ -}}
+{{- $dest := .Destination -}}
+{{- $alt := .PlainText -}}
+{{- $title := .Title -}}
+{{- $isHome := .Page.IsHome -}}
+{{- $u := urls.Parse $dest -}}
+{{- $path := strings.TrimPrefix "/" $u.Path -}}
+{{- $path = strings.TrimPrefix "./" $path -}}
+{{- $img := false -}}
+{{- if and $path (not $u.IsAbs) -}}
+  {{- with resources.Get $path -}}
+    {{- if eq .MediaType.MainType "image" -}}
+      {{- $img = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $img -}}
+  {{- $sourceWidth := .Width -}}
+  {{- $sourceHeight := .Height -}}
+  {{- $sizes := "(max-width: 600px) calc(100vw - 80px), 512px" -}}
+
+  {{- /* ThumbHash lookup: data/thumbhashes.json maps asset-relative paths
+         ("images/...") to { "hash": "<base64>" }. */ -}}
+  {{- $hash := "" -}}
+  {{- $thumbhashes := hugo.Data.thumbhashes | default dict -}}
+  {{- with index $thumbhashes $path -}}
+    {{- with .hash -}}
+      {{- $hash = . -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Responsive widths capped at the source width; narrow sources get a
+         single derivative at their own width. */ -}}
+  {{- $widths := slice -}}
+  {{- range (slice 320 480 640 768 1024) -}}
+    {{- if le . $sourceWidth -}}
+      {{- $widths = $widths | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $widths -}}
+    {{- $widths = slice $sourceWidth -}}
+  {{- end -}}
+
+  {{- $avif := slice -}}
+  {{- $webp := slice -}}
+  {{- $jpeg := slice -}}
+  {{- $fallback := "" -}}
+  {{- range $widths -}}
+    {{- $w := . -}}
+    {{- $a := $img.Resize (printf "%dx avif q60" $w) -}}
+    {{- $wv := $img.Resize (printf "%dx webp q70" $w) -}}
+    {{- $j := $img.Resize (printf "%dx jpeg q80" $w) -}}
+    {{- $avif = $avif | append (printf "%s %dw" $a.RelPermalink $w) -}}
+    {{- $webp = $webp | append (printf "%s %dw" $wv.RelPermalink $w) -}}
+    {{- $jpeg = $jpeg | append (printf "%s %dw" $j.RelPermalink $w) -}}
+    {{- $fallback = $j.RelPermalink -}}
+  {{- end -}}
+
+  <span class="image-frame{{ with $hash }} has-thumbhash{{ end }}"{{ with $hash }} data-thumbhash="{{ . }}"{{ end }}>
+    <picture>
+      <source type="image/avif" srcset="{{ delimit $avif ", " }}" sizes="{{ $sizes }}">
+      <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
+      <img src="{{ $fallback }}" srcset="{{ delimit $jpeg ", " }}" sizes="{{ $sizes }}" width="{{ $sourceWidth }}" height="{{ $sourceHeight }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} decoding="async"{{ if $isHome }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+    </picture>
+    {{- with $hash }}
+    <canvas class="image-placeholder" aria-hidden="true"></canvas>
+    {{- end }}
+  </span>
+{{- else -}}
+  <img src="{{ $dest | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}>
+{{- end -}}

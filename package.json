@@ -1,0 +1,11 @@
+{
+  "name": "titouan-renard-site",
+  "private": true,
+  "scripts": {
+    "thumbs": "node scripts/gen-thumbhashes.mjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6",
+    "thumbhash": "0.1.1"
+  }
+}

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   image.css — responsive image frame + ThumbHash canvas placeholder
+
+   Base image is always visible (no-JS safe). Only once thumbhash-placeholder.js
+   has decoded the hash and marked the wrapper `.is-thumbhash-ready` is the
+   sharp image hidden behind the pixelated canvas until it finishes loading
+   (`.is-loaded`). All placeholder pixels stay inside the frame.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Frame & picture
+   -------------------------------------------------------------------------- */
+
+.image-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.image-frame picture,
+.image-frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.image-frame img {
+  opacity: 1;
+}
+
+/* JS decoded the hash: hide the sharp image while the placeholder is up. */
+.image-frame.has-thumbhash.is-thumbhash-ready:not(.is-loaded) img {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Placeholder canvas — the JS drives its backing resolution; CSS scales the
+   tiny grid up with crisp, unblurred pixels.
+   -------------------------------------------------------------------------- */
+
+.image-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Visible only while the sharp image / upsampling is pending. */
+.image-frame.has-thumbhash.is-thumbhash-ready:not(.is-loaded) .image-placeholder {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Print — never print the placeholder or a hidden image
+   -------------------------------------------------------------------------- */
+
+@media print {
+  .image-placeholder {
+    display: none !important;
+  }
+
+  .image-frame img {
+    opacity: 1 !important;
+  }
+}

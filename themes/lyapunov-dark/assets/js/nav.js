@@ -350,6 +350,9 @@
     if (window.LyapunovPlotly && typeof window.LyapunovPlotly.init === 'function') {
       window.LyapunovPlotly.init(imported);
     }
+    if (window.LyapunovThumbhash && typeof window.LyapunovThumbhash.init === 'function') {
+      window.LyapunovThumbhash.init(imported);
+    }
     refreshMotif();
 
     // Load anything the new page needs, then render the deferred extras.
